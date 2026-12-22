@@ -1,1 +1,42 @@
-# ezer-rondas
+# EZER Rondas
+
+Aplicación PWA de gestión, control y supervisión de rondas del personal de seguridad privada (**EZER Seguridad Privada** · base **Albano Cozzuol**). Proyecto independiente.
+
+## Estado actual
+
+- **Etapa 1 (actual):** Prototipo web móvil / PWA en GitHub (`index.html`, `manifest.webmanifest`, `sw.js`, íconos). Modo local de prueba (`localStorage`), sin conexión a servidor.
+- **Etapa 2 (pendiente):** Empaquetado Android (APK).
+- **Etapa 3 (pendiente):** Integración con Firebase / Firestore (autenticación real, dispositivo único autorizado para Supervisor/Referente, sincronización en la nube) y Google Drive para imágenes.
+
+## Objetivos configurados
+
+1. `ACSA La Plata` (0 puntos iniciales, pendiente de carga/configuración)
+2. `Conteplat` — Parque Industrial La Plata (7 puntos, puestos `1` y `2`)
+3. `ACSA Pacheco` (27 puntos base, puestos `1 → 2 → 3 → 1`)
+4. `Cimepro` (21 puntos base, puestos `4 → 1 → 2 → 3 → 4`, puesto principal `4`)
+
+**Base GEO/Monitoreo:** `Albano Cozzuol`.
+
+## Cambios recientes (`feat/dpgsp-registry-alerts`)
+
+- **Credencial DPGSP (Provincia de Buenos Aires):**
+  - Verificación visual (colores/zonas celeste, rojo y azul + fondo claro) y lectura de texto (`DPGSP`, `BUENOS AIRES`, `DNI`, número rojo y fecha de vencimiento azul).
+  - En la pantalla de confirmación del Vigilador quedan visibles **únicamente nombre completo y número de credencial**.
+  - Si la imagen no coincide con el formato DPGSP (ej. papel escrito, DNI u otra tarjeta), se deriva al ingreso por usuario y contraseña **adjuntando automáticamente la imagen capturada** en la alerta para **GEO/Monitoreo, Referente de la planta y Supervisor**.
+- **Registro oculto de credenciales (`db.credentials`):**
+  - Guarda Apellido, Nombres, DNI, número de credencial, fecha de vencimiento, objetivo y legajo.
+  - **GEO/Monitoreo** puede editar datos, fecha de vencimiento y legajo.
+  - **Referente** (filtrado a sus plantas) y **Supervisor** ven el perfil completo en modo solo lectura.
+  - **Vigilador** no tiene acceso al registro ni recibe avisos de vencimiento.
+- **Alertas de ingreso y vencimiento:**
+  - Las alertas de **credencial vencida** (por nombre y fecha de detección), **ingreso sin credencial / deteriorada / ilegible** y **credencial fuera de formato DPGSP (con imagen)** se muestran a **GEO/Monitoreo, Referente de la planta y Supervisor** (no al Vigilador).
+  - Persistencia real de fechas de vencimiento en `localStorage` (ya no se pierden al recargar).
+  - `archivo()` ahora respeta los objetivos asignados al Referente.
+- **Base GEO/Monitoreo:** actualizada a `Albano Cozzuol` con migración compatible de datos previos (`Albano Cozzuol La Plata`).
+- **Correcciones y funciones adicionales:**
+  - Corrección del modo de **orden aleatorio** en ingreso manual de número, justificación y pantalla de evidencia.
+  - Soporte opcional para guardar coordenadas GPS de referencia por punto y calcular distancia real (5–8 m) con fórmula Haversine cuando existan coordenadas cargadas.
+  - Soporte opcional de **audio breve** (máx. 30 s, `MediaRecorder` nativo) en novedades y justificación de puntos.
+  - Registro automático de **desconexión y reconexión** (`offline`/`online`) dentro del turno y del informe de servicio.
+  - Actualización de versión de caché del service worker (`ezer-cloud-v02`).
+  - Se conservaron el logo original, la paleta de colores, la tipografía y todas las funciones existentes.
