@@ -12,6 +12,8 @@ npm run build:apk
 El APK de prueba se genera en `android/app/build/outputs/apk/debug/app-debug.apk`.
 También se puede descargar desde **Actions** en GitHub: ejecutar **Build Android APK** y descargar el artefacto `ezer-rondas-debug-apk` cuando finalice.
 
+Android solicita acceso a la ubicación y a la cámara cuando se usan esas funciones. Las llamadas SOS abren el marcador para que el usuario confirme la llamada; no requieren permiso para llamar directamente.
+
 Aplicación PWA de gestión, control y supervisión de rondas del personal de seguridad privada (**EZER Seguridad Privada** · base **Albano Cozzuol**). Proyecto independiente.
 
 ## Estado actual
