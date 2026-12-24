@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">EZER Rondas</string>
-    <string name="title_activity_main">EZER Rondas</string>
+    <string name="app_name">EZER Rondas Control</string>
+    <string name="title_activity_main">EZER Rondas Control</string>
     <string name="package_name">ar.ezer.rondas</string>
     <string name="custom_url_scheme">ar.ezer.rondas</string>
 </resources>
