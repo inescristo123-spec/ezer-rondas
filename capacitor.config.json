@@ -1,0 +1,8 @@
+{
+  "appId": "ar.ezer.rondas",
+  "appName": "EZER Rondas",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
