@@ -1,5 +1,17 @@
 # EZER Rondas
 
+## Generar la APK Android
+
+Requisitos: Node.js 20+, JDK 21 y Android SDK API 34.
+
+```bash
+npm install
+npm run build:apk
+```
+
+El APK de prueba se genera en `android/app/build/outputs/apk/debug/app-debug.apk`.
+También se puede descargar desde **Actions** en GitHub: ejecutar **Build Android APK** y descargar el artefacto `ezer-rondas-debug-apk` cuando finalice.
+
 Aplicación PWA de gestión, control y supervisión de rondas del personal de seguridad privada (**EZER Seguridad Privada** · base **Albano Cozzuol**). Proyecto independiente.
 
 ## Estado actual
