@@ -13,6 +13,7 @@ El APK de prueba se genera en `android/app/build/outputs/apk/debug/app-debug.apk
 También se puede descargar desde **Actions** en GitHub: ejecutar **Build Android APK** y descargar el artefacto `ezer-rondas-debug-apk` cuando finalice.
 
 Android solicita acceso a la ubicación y a la cámara cuando se usan esas funciones. Las llamadas SOS abren el marcador para que el usuario confirme la llamada; no requieren permiso para llamar directamente.
+GEO/Monitoreo, Referente y Supervisor disponen de una interfaz de radio PTT en modo de prueba por objetivo. Mantener pulsado solo simula la transmisión en ese teléfono; todavía no se graba ni se transmite audio entre dispositivos.
 
 Aplicación PWA de gestión, control y supervisión de rondas del personal de seguridad privada (**EZER Seguridad Privada** · base **Albano Cozzuol**). Proyecto independiente.
 
