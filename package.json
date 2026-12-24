@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "sync:android": "npx cap sync android",
+    "sync:android": "node scripts/prepare-web-assets.mjs && npx cap sync android",
     "build:apk": "npm run sync:android && cd android && ./gradlew assembleDebug"
   },
   "dependencies": {
