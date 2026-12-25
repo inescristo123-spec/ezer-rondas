@@ -4,7 +4,7 @@ Aplicación móvil para registrar y supervisar rondas de seguridad privada. Cons
 
 ## Estado actual: prototipo de demostración
 
-La rama de trabajo es `glowing-fiesta` y su integración a `main` está en el PR #3. La aplicación todavía **no está lista para operar en una planta real**: los datos se guardan en el almacenamiento local del teléfono (`localStorage`) y no existe un servidor compartido.
+La versión Android y el OCR nativo ya están integrados en la rama principal `main`. La aplicación todavía **no está lista para operar en una planta real**: los datos se guardan en el almacenamiento local del teléfono (`localStorage`) y no existe un servidor compartido.
 
 ### Lectura de credenciales (OCR)
 
