@@ -1,5 +1,13 @@
 # EZER Rondas
 
+## Estado real del proyecto
+
+- La rama de trabajo es `glowing-fiesta`; la rama predeterminada `main` todavía no contiene esta versión Android.
+- La APK Android se construye mediante GitHub Actions. La versión con OCR nativo está en validación de compilación.
+- En Android, la lectura de credenciales usa Google ML Kit en el propio teléfono; no necesita descargar Tesseract al primer uso. La PWA conserva Tesseract como alternativa web.
+- El OCR extrae texto, pero no autentica por sí solo. La persona debe revisar los datos antes de confirmar.
+- **No está listo para operación real:** los datos siguen guardándose en `localStorage`; no hay autenticación Firebase/Firestore, autorización real de dispositivos, sincronización entre teléfonos ni envío de informes/archivos a Drive. Los accesos incluidos son de demostración y no deben usarse como credenciales reales.
+
 ## Generar la APK Android
 
 Requisitos: Node.js 20+, JDK 21 y Android SDK API 34.
@@ -20,9 +28,9 @@ Aplicación PWA de gestión, control y supervisión de rondas del personal de se
 
 ## Estado actual
 
-- **Etapa 1 (actual):** Prototipo web móvil / PWA en GitHub (`index.html`, `manifest.webmanifest`, `sw.js`, íconos). Modo local de prueba (`localStorage`), sin conexión a servidor.
-- **Etapa 2 (pendiente):** Empaquetado Android (APK).
-- **Etapa 3 (pendiente):** Integración con Firebase / Firestore (autenticación real, dispositivo único autorizado para Supervisor/Referente, sincronización en la nube) y Google Drive para imágenes.
+- **Etapa 1:** Prototipo web móvil / PWA y pantallas de operación implementadas en modo local de prueba.
+- **Etapa 2:** Empaquetado Android y flujo de compilación de APK implementados; OCR nativo ML Kit en validación.
+- **Etapa 3 (pendiente y necesaria para producción):** Firebase / Firestore, autenticación real, dispositivo único autorizado para Supervisor/Referente, sincronización en la nube y Google Drive para imágenes.
 
 ## Objetivos configurados
 
