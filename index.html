@@ -161,4 +161,4 @@ function qrDemo(o){go('QR DEMO',`<div class="card alert"><b class="yellow">DEMO<
 async function shareQR(k){let txt='EZER Rondas · QR DEMO (no operativo): '+demoCode;try{let cv=$('#qrbox canvas');if(navigator.canShare&&cv){let b=await new Promise(r=>cv.toBlob(r)),f=new File([b],'QR_DEMO.png',{type:'image/png'});if(navigator.canShare({files:[f]}))return await navigator.share({files:[f],text:txt,title:'QR DEMO'})}}catch(e){if(e.name==='AbortError')return}location.href=k==='wa'?'https://wa.me/?text='+encodeURIComponent(txt):'mailto:?subject='+encodeURIComponent('QR DEMO EZER')+'&body='+encodeURIComponent(txt)}
 
 profiles();
-</script><script>try{navigator.serviceWorker&&navigator.serviceWorker.getRegistrations().then(r=>r.forEach(x=>x.unregister()));window.caches&&caches.keys().then(k=>k.forEach(x=>caches.delete(x)))}catch(e){}</script></body></html>
+</script><script>if(!window.Capacitor?.isNativePlatform?.()&&'serviceWorker'in navigator){navigator.serviceWorker.register('./sw.js').catch(()=>{});}</script></body></html>
