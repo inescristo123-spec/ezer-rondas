@@ -37,6 +37,8 @@ jobs:
 
       - name: Install Node dependencies
         run: npm ci
+      - name: Audit Node dependencies
+        run: npm audit --json || true
 
       - name: Build debug APK
         run: npm run build:apk
