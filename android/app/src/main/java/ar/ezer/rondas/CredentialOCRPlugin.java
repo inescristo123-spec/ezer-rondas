@@ -33,16 +33,18 @@ public class CredentialOCRPlugin extends Plugin {
             }
             Bitmap source = bitmap;
             InputImage image = InputImage.fromBitmap(source, 0);
-            TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
-                .process(image)
+            com.google.mlkit.vision.text.TextRecognizer recognizer = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS);
+            recognizer.process(image)
                 .addOnSuccessListener(result -> {
                     JSObject response = new JSObject();
                     response.put("text", result.getText());
                     call.resolve(response);
                     source.recycle();
+                    recognizer.close();
                 })
                 .addOnFailureListener(error -> {
                     source.recycle();
+                    recognizer.close();
                     call.reject("Falló la lectura de texto: " + error.getMessage(), error);
                 });
         } catch (Exception error) {
