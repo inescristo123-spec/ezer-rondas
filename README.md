@@ -44,7 +44,7 @@ Los usuarios y contraseñas que aparecen en la pantalla de pruebas son ficticios
 
 ## Generar la APK Android
 
-Requisitos: Node.js 20+, JDK 21 y Android SDK API 34. La aplicación Android requiere API 23 o superior.
+Requisitos: Node.js 20+, JDK 21 y Android SDK API 35. La aplicación Android requiere API 23 o superior. Capacitor 7 usa JDK 21.
 
 ```bash
 npm ci
