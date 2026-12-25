@@ -4,3 +4,12 @@ android/.gradle/
 android/app/build/
 android/build/
 android/local.properties
+
+# Local credentials and signing material
+.env
+.env.local
+.env.production
+**/google-services.json
+**/service-account*.json
+*.jks
+*.keystore
